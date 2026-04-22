@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Функция деления</title>
+</head>
+<body>
+    Введите делимое
+    <input class="inputOne" type="number">
+
+    Введите делитель
+    <input class="inputTwo" type="number">
+    <button class="btn">Посчитать</button>
+
+    <script src="divide.js"></script>
+    <script>
+        const btn = document.querySelector('.btn');
+        const inputOne = document.querySelector('.inputOne');
+        const inputTwo = document.querySelector('.inputTwo');
+
+        btn.addEventListener('click', () => {
+            const a = parseFloat(inputOne.value);
+            const b = parseFloat(inputTwo.value);
+
+            if (isNaN(a) || isNaN(b)) {
+                console.log('Ошибка: Введите корректные числа');
+                return;
+            }
+
+            try {
+                divide(a, b);
+            } catch (error) {
+                console.log(`Ошибка: ${error.message}`);
+            }
+        });
+    </script>
+</body>
+</html>
